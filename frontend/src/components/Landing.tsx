@@ -26,6 +26,7 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
   const [cost, setCost] = useState(false);
   const [selected, select] = useState(0);
   const [data, setData] = useState<Analysis>();
+  const [retry, setRetry] = useState(0);
   const [failed, setFailed] = useState(false);
   const sample = samples[selected];
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
     loadSample(sample.slug).then(result => { if (active) setData(result); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [sample]);
+  }, [sample, retry]);
 
   return (
     <div className="landing">
@@ -48,7 +49,7 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
         data && sample && <Dashboard cost={cost} setCost={setCost} data={data} samples={samples} selected={selected}
           select={i => { if (i !== selected) { setData(undefined); select(i); } }}
           open={() => onSample(sample.slug)} />}
-      {failed && samples.map((item, i) => <button key={item.slug} className="btn ghost" onClick={() => select(i)}>{item.provider} {item.bill_month}</button>)}
+      {failed && samples.map((item, i) => <button key={item.slug} className="btn ghost" onClick={() => i === selected ? setRetry(n => n + 1) : select(i)}>{item.provider} {item.bill_month}</button>)}
       {!demo && <Dropzone inputId="bill-picker" onFiles={([file]) => onFile(file)} title="Drop your bill here" hint="JPG, PNG, WebP or PDF up to 15 MB. Paste a screenshot with Ctrl + V." />}
       {recent.length > 0 && (
         <section className="recent" aria-label="Recent bills">
