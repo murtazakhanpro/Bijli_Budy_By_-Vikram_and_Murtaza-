@@ -1,18 +1,13 @@
-import { useEffect, useRef, useState } from "react";
-import { loadSamples, type Sample } from "../samples";
+import { useEffect, useState } from "react";
+import { loadSample, loadSamples, type Sample } from "../samples";
 import { STATIC_DEMO } from "../env";
+import Dashboard from "./Dashboard";
 import type { Analysis } from "../types";
 import { dayLabel, monthLabel, rs } from "../format";
 import { clearRecent, loadRecent } from "../storage";
 import { useAuth } from "../auth";
-import Dropzone, { ACCEPT, pickValid } from "./Dropzone";
-import { Bolt, Calendar, Check, Clock, Percent, Receipt, Shield, Sparkle, Upload } from "./Icons";
-
-const PROVIDERS = [
-  { name: "K-Electric", region: "Karachi", tone: "ke" },
-  { name: "IESCO", region: "Islamabad and Rawalpindi", tone: "iesco" },
-  { name: "LESCO", region: "Lahore", tone: "lesco" },
-];
+import Dropzone from "./Dropzone";
+import { Sparkle, Clock, Shield, Upload } from "./Icons";
 
 const STEPS = [
   { icon: Upload, title: "Upload", text: "Take a clear photo of the full bill, or use a scan." },
@@ -20,77 +15,41 @@ const STEPS = [
   { icon: Sparkle, title: "Understand", text: "See where your money goes and get 12 common questions answered." },
 ];
 
-const MOCK = [
-  { icon: Bolt, k: "Units", v: "159", tone: "green" },
-  { icon: Receipt, k: "Charges", v: "Rs 6,359", tone: "teal" },
-  { icon: Percent, k: "Taxes", v: "Rs 1,261", tone: "ruby" },
-  { icon: Calendar, k: "Due date", v: "22 Sep", tone: "amber" },
-];
-
 const PROVIDER_NAME: Record<string, string> = { KE: "K-Electric" };
 
-export default function Landing({ onFile, onOpen, onMyBills, onSample }: { onFile: (f: File) => void; onOpen: (d: Analysis) => void; onMyBills: () => void; onSample: (slug: string) => void }) {
+export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: { demo: boolean; onFile: (f: File) => void; onOpen: (d: Analysis) => void; onMyBills: () => void; onSample: (slug: string) => void }) {
   const { user } = useAuth();
-  const picker = useRef<HTMLInputElement>(null);
-  const upload = () => picker.current?.click();
   const [recent, setRecent] = useState(loadRecent);
   const [samples, setSamples] = useState<Sample[]>([]);
-  useEffect(() => { loadSamples().then(setSamples); }, []);
+  useEffect(() => { loadSamples().then(items => { setSamples(items); setFailed(!items.length); }); }, []);
+
+  const [cost, setCost] = useState(false);
+  const [selected, select] = useState(0);
+  const [data, setData] = useState<Analysis>();
+  const [failed, setFailed] = useState(false);
+  const sample = samples[selected];
+  useEffect(() => {
+    if (!sample) return;
+    let active = true;
+    setFailed(false);
+    loadSample(sample.slug).then(result => { if (active) setData(result); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [sample]);
 
   return (
     <div className="landing">
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="pill"><Shield /> Every number checked against your bill</span>
-          <h1>Making electricity bills easy to understand</h1>
-          <p className="lede">
-            Upload your K-Electric, IESCO or LESCO bill. Billsight reads every line, confirms it adds up, and
-            explains what you pay for in plain words.
-          </p>
-          <p className="hint-line">Photo, scan or PDF. You can also paste a screenshot with Ctrl + V.</p>
-          <div className="hero-actions">
-            {STATIC_DEMO && samples[0] ? (
-              <button className="btn primary lg" onClick={() => onSample(samples[0].slug)}>See a sample bill</button>
-            ) : (
-              <button className="btn primary lg" onClick={upload}><Upload /> Upload a bill</button>
-            )}
-            <a className="btn ghost lg" href="#samples">Try a sample</a>
-          </div>
-          <input
-            ref={picker}
-            type="file"
-            accept={ACCEPT}
-            hidden
-            onChange={(e) => { const [f] = pickValid(e.target.files); if (f) onFile(f); e.target.value = ""; }}
-          />
-        </div>
-
-        <div className="hero-art" aria-hidden="true">
-          <div className="mock">
-            <div className="mock-head">
-              <span className="mock-badge"><Bolt /></span>
-              <div>
-                <p className="mock-title">Electricity bill</p>
-                <p className="mock-sub">September 2026</p>
-              </div>
-            </div>
-            {MOCK.map(({ icon: Icon, k, v, tone }) => (
-              <div className="mock-row" key={k}>
-                <span className={`chip-icon ${tone}`}><Icon /></span>
-                <span className="mock-key">{k}</span>
-                <span className="mock-val">{v}</span>
-                <span className="tick"><Check /></span>
-              </div>
-            ))}
-            <div className="mock-total"><span>Total payable</span><strong>Rs 7,621</strong></div>
-          </div>
-          <div className="float-card">
-            <span className="float-icon"><Check /></span>
-            <div><strong>9 of 9 checks</strong><p>Adds up to the bill</p></div>
-          </div>
-        </div>
-      </section>
-
+      <div className="dash-heading">
+        <div><h1>Dashboard</h1><p className="muted">Explore a sample electricity bill and check where your money goes.</p></div>
+        {!demo && <button className="btn primary" onClick={() => document.getElementById("bill-picker")?.click()}><Upload /> Upload bill</button>}
+        {demo && !STATIC_DEMO && <button className="btn ghost" onClick={() => document.getElementById("how")?.scrollIntoView()}>Upload setup</button>}
+      </div>
+      {failed ? <p role="alert">Could not load sample data. Refresh the page or choose another bill.</p> :
+        data && sample && <Dashboard cost={cost} setCost={setCost} data={data} samples={samples} selected={selected}
+          select={i => { if (i !== selected) { setData(undefined); select(i); } }}
+          open={() => onSample(sample.slug)} />}
+      {failed && samples.map((item, i) => <button key={item.slug} className="btn ghost" onClick={() => select(i)}>{item.provider} {item.bill_month}</button>)}
+      {!demo && <Dropzone inputId="bill-picker" onFiles={([file]) => onFile(file)} title="Drop your bill here" hint="JPG, PNG, WebP or PDF up to 15 MB. Paste a screenshot with Ctrl + V." />}
       {recent.length > 0 && (
         <section className="recent" aria-label="Recent bills">
           <div className="panel-head row">
@@ -115,43 +74,10 @@ export default function Landing({ onFile, onOpen, onMyBills, onSample }: { onFil
         </section>
       )}
 
-      {samples.length > 0 && (
-        <section className="recent" id="samples" aria-label="Sample bills">
-          <div className="panel-head row">
-            <h2 className="section-title"><Sparkle /> Try a sample bill</h2>
-            <span className="muted small">Real bill layouts, personal details removed</span>
-          </div>
-          <div className="recent-grid">
-            {samples.map((s) => (
-              <button key={s.slug} className="recent-card" onClick={() => onSample(s.slug)}>
-                <span className="recent-top">
-                  <span className="recent-provider">{PROVIDER_NAME[s.provider ?? ""] ?? s.provider}</span>
-                  <span className="muted small">{s.units} units</span>
-                </span>
-                <span className="recent-month">{monthLabel(s.bill_month, true)}</span>
-                <span className="recent-amount">{rs(s.payable)}</span>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section className="providers" aria-label="Supported providers">
-        {PROVIDERS.map((p) => (
-          <button key={p.name} className="provider-card" onClick={upload}>
-            <span className={`provider-logo ${p.tone}`}><Bolt /></span>
-            <span className="provider-text">
-              <span className="provider-name">{p.name}</span>
-              <span className="provider-region">{p.region}</span>
-            </span>
-            <span className="provider-cta">Analyze</span>
-          </button>
-        ))}
-      </section>
-
       <section className="how" id="how">
         <h2>How it works</h2>
-        <p className="section-lede">Three steps, about 15 seconds.</p>
+        {demo && !STATIC_DEMO && <p className="setup-help">To enable uploads and chat, set GEMINI_API_KEY in the project .env file, restart the server and refresh this page.</p>}
+        <p className="section-lede">From a full-page photo to a line-by-line breakdown.</p>
         <ol className="steps">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <li key={title}>
@@ -164,13 +90,7 @@ export default function Landing({ onFile, onOpen, onMyBills, onSample }: { onFil
         </ol>
       </section>
 
-      <section className="upload-band">
-        <Dropzone
-          onFiles={([f]) => onFile(f)}
-          title="Drop your bill here"
-          hint="PNG, JPG, WEBP or PDF up to 15 MB. A straight, well-lit photo of the full page works best."
-        />
-      </section>
+
     </div>
   );
 }
