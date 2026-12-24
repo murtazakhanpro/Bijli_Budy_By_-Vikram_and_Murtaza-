@@ -1,12 +1,20 @@
 <div align="center">
 
-# ⚡ Billsight — Bijli Buddy
+<img src=".github/assets/banner.svg" alt="Billsight — Bijli Buddy, built by Vikram and Murtaza" width="100%" />
+
+<br />
 
 ### Your electricity bill, explained, checked and reconciled down to the last rupee.
 
 **Billsight** reads Pakistani electricity bills (K-Electric, IESCO, LESCO and other DISCOs), checks every number against the printed total and answers the 12 questions households actually ask about their bill.
 
-<br />
+<p>
+  <img src="https://img.shields.io/badge/Built_by-Vikram_%26_Murtaza-facc15?style=for-the-badge&logo=lightning&logoColor=black&labelColor=0b1020" alt="Built by Vikram and Murtaza" />
+</p>
+
+<img src="https://skillicons.dev/icons?i=python,fastapi,react,ts,vite,postgres,sqlite,docker,vercel&theme=dark" alt="Tech stack" />
+
+<br /><br />
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
@@ -16,7 +24,11 @@
 ![Gemini](https://img.shields.io/badge/Google_Gemini-Vision-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-2.x-150458?style=for-the-badge&logo=pandas&logoColor=white)
 
-[**Features**](#-features) · [**How it works**](#-how-accuracy-is-achieved) · [**Quick start**](#-quick-start-windows) · [**Batch mode**](#-batch-mode-submission-csvs) · [**Deploy**](#%EF%B8%8F-deployment) · [**Privacy**](#-accounts-and-privacy)
+[**Features**](#-features) · [**How it works**](#-how-accuracy-is-achieved) · [**Quick start**](#-quick-start-windows) · [**Batch mode**](#-batch-mode-submission-csvs) · [**Deploy**](#%EF%B8%8F-deployment) · [**Privacy**](#-accounts-and-privacy) · [**Team**](#-the-team)
+
+<br />
+
+<img src=".github/assets/highlights.svg" alt="8 arithmetic checks · 12 computed answers · 6 accuracy stages · 4 ways to deploy" width="100%" />
 
 </div>
 
@@ -372,16 +384,34 @@ Every later `git push` to `main` redeploys on Vercel automatically. Without a da
 
 ---
 
-## 👥 Team
-
-Built by **Vikram** and **Murtaza** ([@murtazakhanpro](https://github.com/murtazakhanpro)).
+## 👥 The team
 
 <div align="center">
 
+### Built by Vikram & Murtaza
+
+<table>
+<tr>
+<td align="center" width="260">
 <br />
+<img src=".github/assets/avatar-vikram.svg" width="80" alt="Vikram" />
+<h3>Vikram</h3>
+<sub>Co-creator · Builder</sub>
+<br /><br />
+</td>
+<td align="center" width="260">
+<br />
+<a href="https://github.com/murtazakhanpro"><img src="https://github.com/murtazakhanpro.png?size=120" width="80" style="border-radius:50%" alt="Murtaza" /></a>
+<h3>Murtaza</h3>
+<sub>Co-creator · Builder</sub><br />
+<a href="https://github.com/murtazakhanpro">@murtazakhanpro</a>
+<br /><br />
+</td>
+</tr>
+</table>
 
-**⚡ Know your bill. Trust your numbers. ⚡**
-
-<sub>If Billsight helped you understand your bill, consider giving the repo a ⭐</sub>
+<sub>If Billsight helped you understand your bill, give the repo a ⭐</sub>
 
 </div>
+
+<img src=".github/assets/footer.svg" alt="Know your bill. Trust your numbers. Crafted by Vikram and Murtaza" width="100%" />

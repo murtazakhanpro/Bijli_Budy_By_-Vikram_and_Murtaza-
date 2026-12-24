@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="55%" stop-color="#141b3a"/>
+      <stop offset="100%" stop-color="#2a1747"/>
+    </linearGradient>
+    <linearGradient id="volt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <style>
+      .pulse { animation: pulse 2.4s ease-in-out infinite; transform-origin: 1000px 200px; }
+      @keyframes pulse { 0%,100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+      .flow { stroke-dasharray: 160 900; animation: flow 3s linear infinite; }
+      .flow2 { stroke-dasharray: 120 900; animation: flow 4.2s linear infinite; }
+      @keyframes flow { from { stroke-dashoffset: 1060; } to { stroke-dashoffset: 0; } }
+      .spark { animation: blink 1.8s ease-in-out infinite; }
+      .spark.d1 { animation-delay: .6s; } .spark.d2 { animation-delay: 1.2s; }
+      @keyframes blink { 0%,100% { opacity: .15; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="400" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="400" rx="24" fill="url(#grid)"/>
+
+  <!-- power lines -->
+  <path d="M0 330 C 250 290, 450 370, 700 320 S 1050 300, 1200 340" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="2"/>
+  <path class="flow" d="M0 330 C 250 290, 450 370, 700 320 S 1050 300, 1200 340" fill="none" stroke="url(#wire)" stroke-width="3"/>
+  <path d="M0 360 C 300 340, 500 390, 800 355 S 1100 350, 1200 370" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/>
+  <path class="flow2" d="M0 360 C 300 340, 500 390, 800 355 S 1100 350, 1200 370" fill="none" stroke="url(#wire)" stroke-width="2"/>
+
+  <!-- sparks -->
+  <circle class="spark" cx="860" cy="80" r="3" fill="#fde047"/>
+  <circle class="spark d1" cx="1130" cy="120" r="2.5" fill="#fde047"/>
+  <circle class="spark d2" cx="900" cy="300" r="2" fill="#fde047"/>
+  <circle class="spark d1" cx="1110" cy="290" r="3" fill="#f97316"/>
+
+  <!-- bolt -->
+  <g class="pulse">
+    <circle cx="1000" cy="200" r="110" fill="#facc15" fill-opacity="0.07"/>
+    <circle cx="1000" cy="200" r="80" fill="#facc15" fill-opacity="0.08"/>
+    <path filter="url(#glow)" d="M1018 96 L958 214 H1000 L982 304 L1048 180 H1004 Z" fill="url(#volt)"/>
+  </g>
+
+  <!-- text -->
+  <g>
+    <rect x="72" y="70" width="250" height="34" rx="17" fill="#facc15" fill-opacity="0.12" stroke="#facc15" stroke-opacity="0.4"/>
+    <text x="197" y="93" text-anchor="middle" font-size="15" font-weight="600" fill="#fde047" letter-spacing="1.5">⚡ BIJLI BUDDY</text>
+  </g>
+  <text x="70" y="190" font-size="92" font-weight="800" fill="url(#title)" letter-spacing="-2">Billsight</text>
+  <text x="74" y="240" font-size="26" fill="#cbd5e1">AI electricity bill auditor for Pakistan</text>
+  <text x="74" y="276" font-size="18" fill="#94a3b8">K-Electric · IESCO · LESCO · every DISCO  —  read, verified, explained</text>
+  <g>
+    <text x="74" y="332" font-size="17" fill="#e2e8f0">Built with <tspan fill="#f87171">♥</tspan> by <tspan font-weight="700" fill="#fde047">Vikram</tspan> &amp; <tspan font-weight="700" fill="#fde047">Murtaza</tspan></text>
+  </g>
+</svg>

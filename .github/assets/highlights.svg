@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e2547"/>
+      <stop offset="100%" stop-color="#121731"/>
+    </linearGradient>
+    <linearGradient id="num" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+    <style>
+      .n { font-size: 54px; font-weight: 800; }
+      .l { font-size: 17px; font-weight: 600; fill: #e2e8f0; }
+      .s { font-size: 13px; fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <g>
+    <rect x="6" y="6" width="282" height="158" rx="18" fill="url(#card)" stroke="#facc15" stroke-opacity="0.25"/>
+    <text class="n" fill="url(#num)" x="147" y="80" text-anchor="middle">8</text>
+    <text class="l" x="147" y="112" text-anchor="middle">Arithmetic checks</text>
+    <text class="s" x="147" y="136" text-anchor="middle">every line traced to the total</text>
+  </g>
+  <g>
+    <rect x="310" y="6" width="282" height="158" rx="18" fill="url(#card)" stroke="#facc15" stroke-opacity="0.25"/>
+    <text class="n" fill="url(#num)" x="451" y="80" text-anchor="middle">12</text>
+    <text class="l" x="451" y="112" text-anchor="middle">Computed answers</text>
+    <text class="s" x="451" y="136" text-anchor="middle">pandas, not guesswork</text>
+  </g>
+  <g>
+    <rect x="614" y="6" width="282" height="158" rx="18" fill="url(#card)" stroke="#facc15" stroke-opacity="0.25"/>
+    <text class="n" fill="url(#num)" x="755" y="80" text-anchor="middle">6</text>
+    <text class="l" x="755" y="112" text-anchor="middle">Accuracy stages</text>
+    <text class="s" x="755" y="136" text-anchor="middle">read · verify · retry · guard</text>
+  </g>
+  <g>
+    <rect x="918" y="6" width="276" height="158" rx="18" fill="url(#card)" stroke="#facc15" stroke-opacity="0.25"/>
+    <text class="n" fill="url(#num)" x="1056" y="80" text-anchor="middle">4</text>
+    <text class="l" x="1056" y="112" text-anchor="middle">Ways to deploy</text>
+    <text class="s" x="1056" y="136" text-anchor="middle">Vercel · Render · Docker · Pages</text>
+  </g>
+</svg>
