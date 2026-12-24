@@ -118,13 +118,13 @@ export default function SingleBill({ onMyBills, demo }: { demo: boolean; onMyBil
           {source.file && <button className="link" onClick={() => source.file && run(source.file, false)}>Try again</button>}
         </div>
       )}
-      {result && !user && !STATIC_DEMO && (
+      {result && source.file && !user && !STATIC_DEMO && (
         <div className="save-hint card">
           <span>Want to keep this bill and compare it with next month?</span>
           <button className="btn primary sm" onClick={() => openAuth("signup")}>Create a free account</button>
         </div>
       )}
-      {result && <BillView data={result} image={source.preview ?? undefined} isPdf={source.pdf} />}
+      {result && <BillView chatEnabled={!demo} data={result} image={source.preview ?? undefined} isPdf={source.pdf} />}
     </div>
   );
 }

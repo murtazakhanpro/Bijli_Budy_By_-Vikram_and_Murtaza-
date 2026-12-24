@@ -22,11 +22,8 @@ def isolated_cache(tmp_path, monkeypatch):
 
     object.__setattr__(settings, "cache_dir", tmp_path / "cache")
     object.__setattr__(settings, "db_path", tmp_path / "test.db")
-    if settings.database_url:  # running the suite against Postgres: start every test empty
-        from app import db
-
-        with db.connect() as conn:
-            conn.execute("TRUNCATE users, sessions, bills RESTART IDENTITY CASCADE")
+    # A developer's configured database must never be touched by the test suite.
+    object.__setattr__(settings, "database_url", "")
     yield cache
 
 
