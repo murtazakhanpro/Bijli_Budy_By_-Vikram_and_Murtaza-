@@ -11,7 +11,7 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
   }
 
   componentDidCatch(error: Error) {
-    console.error("Billsight UI error:", error);
+    console.error("Bijli Buddy UI error:", error);
   }
 
   render() {

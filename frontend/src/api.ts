@@ -1,7 +1,7 @@
 import type { Analysis, Bill, Health } from "./types";
 import { DEMO_MESSAGE, STATIC_DEMO } from "./env";
 
-const OFFLINE = "Can't reach the Billsight server. Start it with: uvicorn app.api:app --port 8000";
+const OFFLINE = "Can't reach the Bijli Buddy server. Start it with: uvicorn app.api:app --port 8000";
 
 function messageFrom(body: unknown, status: number): string {
   const detail = (body as { detail?: unknown } | null)?.detail;

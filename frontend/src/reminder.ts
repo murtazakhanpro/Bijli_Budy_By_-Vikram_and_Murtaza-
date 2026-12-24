@@ -10,7 +10,7 @@ export function dueDateIcs(bill: Bill, payable: string): string | null {
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
   const who = bill.provider === "KE" ? "K-Electric" : bill.provider ?? "Electricity";
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Billsight//EN", "CALSCALE:GREGORIAN",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Bijli Buddy//EN", "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:${d}-${who.replace(/\W/g, "")}@billsight`,
     `DTSTAMP:${stamp}`,
