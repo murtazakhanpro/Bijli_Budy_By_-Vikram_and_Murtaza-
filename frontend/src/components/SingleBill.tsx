@@ -14,7 +14,7 @@ import { FileDoc, Refresh } from "./Icons";
 
 interface Source { name: string; file: File | null; preview: string | null; pdf: boolean }
 
-export default function SingleBill({ onMyBills }: { onMyBills: () => void }) {
+export default function SingleBill({ onMyBills, demo }: { demo: boolean; onMyBills: () => void }) {
   const { user, openAuth } = useAuth();
   const [source, setSource] = useState<Source | null>(null);
   const [result, setResult] = useState<Analysis | null>(null);
@@ -45,7 +45,7 @@ export default function SingleBill({ onMyBills }: { onMyBills: () => void }) {
   // Paste a screenshot of the bill (Ctrl + V) anywhere on the page.
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
-      if (busy) return;
+      if (busy || demo) return;
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
       const files = pickValid(Array.from(e.clipboardData?.files ?? []));
@@ -59,7 +59,7 @@ export default function SingleBill({ onMyBills }: { onMyBills: () => void }) {
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  }, [busy, run]);
+  }, [busy, run, demo]);
 
   const openSaved = (data: Analysis) => {
     setSource({ name: `${data.bill_id} (saved)`, file: null, preview: null, pdf: false });
@@ -80,7 +80,7 @@ export default function SingleBill({ onMyBills }: { onMyBills: () => void }) {
     }
   };
 
-  if (!source) return <Landing onFile={(f) => run(f)} onOpen={openSaved} onMyBills={onMyBills} onSample={openSample} />;
+  if (!source) return <Landing demo={demo} onFile={(f) => run(f)} onOpen={openSaved} onMyBills={onMyBills} onSample={openSample} />;
 
   return (
     <div className="single">
@@ -90,7 +90,7 @@ export default function SingleBill({ onMyBills }: { onMyBills: () => void }) {
           {source.file && !busy && (
             <button className="btn ghost" onClick={() => source.file && run(source.file, false)}><Refresh /> Read again</button>
           )}
-          <Dropzone compact onFiles={([f]) => run(f)} title="" hint="" />
+          {!demo && <Dropzone compact onFiles={([f]) => run(f)} title="" hint="" />}
         </div>
       </div>
 
