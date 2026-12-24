@@ -101,15 +101,15 @@ function Shell() {
               {theme === "dark" ? <Sun /> : <Moon />}
             </button>
             {!STATIC_DEMO && <UserMenu onMyBills={() => go("mine")} />}
-            <button className="btn primary header-cta" aria-label="Upload bill" onClick={() => { goHome(); requestAnimationFrame(() => document.getElementById("bill-picker")?.click()); }}>
+            {!STATIC_DEMO && problem !== "samples" && <button className="btn primary header-cta" aria-label="Upload bill" onClick={() => { goHome(); requestAnimationFrame(() => document.getElementById("bill-picker")?.click()); }}>
               <Upload /> <span className="cta-text">Upload bill</span>
-            </button>
+            </button>}
           </div>
         </div>
       </header>
 
       <div className="app">
-        {problem === "samples" ? <p className="setup-note">Sample mode ? Add GEMINI_API_KEY to .env and restart to analyze uploads and use chat.</p> : problem && <p className="banner error">{problem}</p>}
+        {problem !== "samples" && problem && <p className="banner error">{problem}</p>}
         {STATIC_DEMO && (
           <p className="banner demo">
             Online demo: open a sample bill to explore every feature. To read your own bill, run Billsight on your
@@ -118,7 +118,7 @@ function Shell() {
         )}
         <main>
           <ErrorBoundary key={`${mode}-${resetKey}`}>
-            {mode === "single" && <SingleBill key={resetKey} onMyBills={() => go("mine")} />}
+            {mode === "single" && <SingleBill demo={STATIC_DEMO || problem === "samples"} key={resetKey} onMyBills={() => go("mine")} />}
             {mode === "batch" && <BatchRun />}
             {mode === "mine" && <MyBills />}
           </ErrorBoundary>

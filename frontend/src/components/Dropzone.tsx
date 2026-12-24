@@ -8,6 +8,7 @@ interface Props {
   title: string;
   hint: string;
   compact?: boolean;
+  inputId?: string;
 }
 
 export const ACCEPT = ".png,.jpg,.jpeg,.webp,.pdf,image/png,image/jpeg,image/webp,application/pdf";
@@ -23,7 +24,7 @@ export function pickValid(list: FileList | File[] | null): File[] {
   return small;
 }
 
-export default function Dropzone({ multiple = false, onFiles, title, hint, compact = false }: Props) {
+export default function Dropzone({ inputId, multiple = false, onFiles, title, hint, compact = false }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
 
@@ -34,7 +35,7 @@ export default function Dropzone({ multiple = false, onFiles, title, hint, compa
 
   const picker = (
     <input
-      ref={input}
+      id={inputId} ref={input}
       type="file"
       accept={ACCEPT}
       multiple={multiple}
