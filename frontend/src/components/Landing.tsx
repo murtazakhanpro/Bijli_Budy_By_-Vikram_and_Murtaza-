@@ -52,7 +52,7 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
         data && sample && <Dashboard cost={cost} setCost={setCost} data={data} samples={samples} selected={selected}
           select={i => { if (i !== selected) { setData(undefined); select(i); } }}
           open={() => onSample(sample.slug)} />}
-      {failed && samples.map((item, i) => <button key={item.slug} className="btn ghost" onClick={() => select(i)}>{item.provider} {item.bill_month}</button>)}
+      {failed && samples.map((item, i) => <button key={item.slug} className="btn ghost" onClick={() => i === selected ? setRetry(n => n + 1) : select(i)}>{item.provider} {item.bill_month}</button>)}
       {recent.length > 0 && (
         <section className="recent" aria-label="Recent bills">
           <div className="panel-head row">

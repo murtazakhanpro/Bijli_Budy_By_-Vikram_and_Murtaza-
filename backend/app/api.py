@@ -95,6 +95,31 @@ def export(req: ExportRequest) -> dict:
     return {"level1_csv": level1_csv(l1), "level2_csv": level2_csv(l2)}
 
 
+def resolve_static(root: Path, path: str) -> Path | None:
+    """Return the file under ``root`` that ``path`` names, or None.
+
+    The path comes straight from the URL, so it may contain ``..``, encoded
+    slashes or an absolute/drive path. Only a regular file that, once fully
+    resolved, still lies inside ``root`` is ever returned.
+    """
+    if not path or "\x00" in path:
+        return None
+    base = root.resolve()
+    try:
+        target = (base / path).resolve()
+    except (OSError, ValueError):
+        return None
+    if target != base and base not in target.parents:
+        return None
+    return target if target.is_file() else None
+
+
+@app.api_route("/api/{rest:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"], include_in_schema=False)
+def api_not_found(rest: str) -> None:
+    """Unknown API addresses get a JSON 404, not the web page."""
+    raise HTTPException(404, "Not found.")
+
+
 # Serve the built frontend (npm run build) from the same server.
 dist = settings.frontend_dist
 if dist.exists():
@@ -102,5 +127,4 @@ if dist.exists():
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str) -> FileResponse:
-        target = dist / path
-        return FileResponse(target if path and target.is_file() else dist / "index.html")
+        return FileResponse(resolve_static(dist, path) or dist / "index.html")
