@@ -117,7 +117,7 @@ function Shell() {
         <main>
           <ErrorBoundary key={`${mode}-${resetKey}`}>
             {mode === "single" && <SingleBill demo={STATIC_DEMO || problem === "samples"} key={resetKey} onMyBills={() => go("mine")} />}
-            {mode === "batch" && <BatchRun />}
+            {mode === "batch" && (problem === "samples" ? <section className="card pad"><h1>Batch export</h1><p>Set GEMINI_API_KEY in the project .env file, restart the server and refresh this page to analyze multiple bills.</p><button className="btn ghost" onClick={goHome}>Explore sample bills</button></section> : <BatchRun />)}
             {mode === "mine" && <MyBills />}
           </ErrorBoundary>
         </main>

@@ -27,6 +27,7 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
   const [cost, setCost] = useState(false);
   const [selected, select] = useState(0);
   const [data, setData] = useState<Analysis>();
+  const [retry, setRetry] = useState(0);
   const [failed, setFailed] = useState(false);
   const sample = samples[selected];
   useEffect(() => {
@@ -36,7 +37,7 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
     loadSample(sample.slug).then(result => { if (active) setData(result); })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [sample]);
+  }, [sample, retry]);
 
   return (
     <div className="landing">

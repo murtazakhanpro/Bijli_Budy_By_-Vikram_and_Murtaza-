@@ -29,6 +29,11 @@ export default function BatchRun() {
     const queue: Row[] = files
       .map((file) => ({ id: idOf(file), file, state: "waiting" as const }))
       .sort((a, b) => a.id.localeCompare(b.id));
+    const ids = queue.map(row => row.id.trim().toLowerCase());
+    if (ids.includes("") || new Set(ids).size !== ids.length) {
+      toast("Give each bill a unique filename before the extension.", "error");
+      return;
+    }
     setRows(queue);
     setOpen(null);
     setRunning(true);
@@ -71,7 +76,7 @@ export default function BatchRun() {
           extracted JSON and level2.csv with all 12 answers per bill.
         </p>
       </div>
-      <Dropzone multiple onFiles={start} title="Drop all bill images here" hint="PNG, JPG, WEBP or PDF. They are read two at a time." />
+      {!running && <Dropzone multiple onFiles={start} title="Drop all bill images here" hint="PNG, JPG, WEBP or PDF. They are read two at a time." />}
 
       {rows.length > 0 && (
         <div className="card pad">
