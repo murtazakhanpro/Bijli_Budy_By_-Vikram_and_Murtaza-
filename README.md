@@ -4,7 +4,7 @@ Billsight helps households in Pakistan check an electricity bill. Open a K-Elect
 
 ## Explore the app
 
-- The **Try a sample bill** section lists three preloaded examples from K-Electric and IESCO. The home chart shows the latest six months from the September 2026 K-Electric example. Switch between **Usage** and **Charges** to compare consumption or review costs. Select **View full breakdown** to inspect its calculations. Samples work without an API key.
+- **Dashboard** displays three sample bills from K-Electric and IESCO without an API key. Pick a bill under **Sample bills**, switch **Monthly trends** between units and cost, or choose **View report** to inspect the full analysis. The gauge shows the percentage of applicable checks that passed.
 - With a key configured, the home drop zone accepts a JPG, PNG, WebP or PDF up to 15 MB. You can also drag a file into the drop zone or paste a screenshot with Ctrl + V. New uploads and free-form chat require a Gemini API key.
 - **Review the report** to see line items, arithmetic checks, usage history and 12 calculated answers. Compare flagged amounts with the original bill before relying on them. You can print the report or download a due-date reminder.
 - **Batch export** generates Level 1 and Level 2 CSVs for multiple bills. **My bills** lets signed-in users revisit saved analyses and compare payable amounts.

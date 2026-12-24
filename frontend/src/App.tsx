@@ -7,7 +7,7 @@ import MyBills from "./components/MyBills";
 import AuthModal from "./components/AuthModal";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Toaster from "./components/Toaster";
-import { Bolt, Folder, LogOut, Moon, Sun, Upload } from "./components/Icons";
+import { Bolt, Gauge, Info, FileDoc, Folder, LogOut, Moon, Sun, Upload } from "./components/Icons";
 import { applyTheme, initialTheme, type Theme } from "./theme";
 import { toast } from "./toast";
 import { REPO_URL, STATIC_DEMO } from "./env";
@@ -82,16 +82,16 @@ function Shell() {
           </button>
 
           <nav className="nav" aria-label="Main">
-            <button aria-current={mode === "single"} onClick={goHome}>Analyze</button>
+            <button aria-current={mode === "single"} onClick={goHome}><Gauge /> Dashboard</button>
             {user
-              ? <button aria-current={mode === "mine"} onClick={() => go("mine")}>My bills</button>
-              : <button onClick={howItWorks}>How it works</button>}
+              ? <button aria-current={mode === "mine"} onClick={() => go("mine")}><Folder /> My bills</button>
+              : <button onClick={howItWorks}><Info /> How it works</button>}
             {STATIC_DEMO
               ? <a className="nav-link" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
-              : <button aria-current={mode === "batch"} onClick={() => go("batch")}>Batch export</button>}
+              : <button aria-current={mode === "batch"} onClick={() => go("batch")}><FileDoc /> Batch export</button>}
           </nav>
 
-          <div className="header-actions">
+          <div className="header-actions"><span className="workspace-label">Electricity dashboard</span>
             <button
               className="theme-toggle"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
