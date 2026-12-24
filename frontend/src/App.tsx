@@ -7,6 +7,7 @@ import MyBills from "./components/MyBills";
 import AuthModal from "./components/AuthModal";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Toaster from "./components/Toaster";
+import TeamFooter from "./components/TeamFooter";
 import { Bolt, Gauge, Info, FileDoc, Folder, LogOut, Moon, Sun, Upload } from "./components/Icons";
 import { applyTheme, initialTheme, type Theme } from "./theme";
 import { toast } from "./toast";
@@ -126,6 +127,7 @@ function Shell() {
       <AuthModal />
       <Toaster />
       <footer className="footer">
+        <TeamFooter />
         <div className="footer-inner">
           <span className="brand-mini"><span className="brand-mark sm"><Bolt /></span> Bijli Buddy</span>
           <span>Works with K-Electric, IESCO, LESCO and other electricity bills. Your name, address and CNIC are never stored.</span>
