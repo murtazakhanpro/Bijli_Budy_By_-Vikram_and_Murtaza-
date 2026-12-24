@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { loadSamples, type Sample } from "../samples";
+import { loadSample, loadSamples, type Sample } from "../samples";
 import { STATIC_DEMO } from "../env";
 import type { Analysis } from "../types";
 import { dayLabel, monthLabel, rs } from "../format";
 import { clearRecent, loadRecent } from "../storage";
 import { useAuth } from "../auth";
 import Dropzone, { ACCEPT, pickValid } from "./Dropzone";
-import { Bolt, Calendar, Check, Clock, Percent, Receipt, Shield, Sparkle, Upload } from "./Icons";
+import { Bolt, Clock, Shield, Sparkle, Upload } from "./Icons";
 
 const PROVIDERS = [
   { name: "K-Electric", region: "Karachi", tone: "ke" },
@@ -20,12 +20,28 @@ const STEPS = [
   { icon: Sparkle, title: "Understand", text: "See where your money goes and get 12 common questions answered." },
 ];
 
-const MOCK = [
-  { icon: Bolt, k: "Units", v: "159", tone: "green" },
-  { icon: Receipt, k: "Charges", v: "Rs 6,359", tone: "teal" },
-  { icon: Percent, k: "Taxes", v: "Rs 1,261", tone: "ruby" },
-  { icon: Calendar, k: "Due date", v: "22 Sep", tone: "amber" },
-];
+function Preview({ sample, open }: { sample: Sample; open: () => void }) {
+  const [data, setData] = useState<Analysis>();
+  useEffect(() => { loadSample(sample.slug).then(setData).catch(() => setData(undefined)); }, [sample.slug]);
+  const points = data?.summary.series.filter(p => p.units != null).slice(-6) ?? [];
+  const peak = Math.max(1, ...points.map(p => p.units ?? 0));
+  return (
+    <button className="preview" onClick={open}>
+      <span className="preview-line"><span><Bolt /> {PROVIDER_NAME[sample.provider ?? ""] ?? sample.provider}</span><small>Sample bill</small></span>
+      <span className="preview-line figures">
+        <span>Total payable<strong>{rs(sample.payable)}</strong></span>
+        <span>Due date<b>{dayLabel(data?.bill.due_date ?? null)}</b></span>
+      </span>
+      <span className="preview-line">Monthly usage<b>{sample.units} units</b></span>
+      <span className="mini-chart">
+        {points.map(p => <span key={p.month} title={monthLabel(p.month, true)}>
+          {p.units}<i style={{ height: 65 * (p.units ?? 0) / peak }} />{monthLabel(p.month).slice(0,3)}
+        </span>)}
+      </span>
+      <span className="preview-line preview-link">View full breakdown <span aria-hidden="true">?</span></span>
+    </button>
+  );
+}
 
 const PROVIDER_NAME: Record<string, string> = { KE: "K-Electric" };
 
@@ -41,13 +57,9 @@ export default function Landing({ onFile, onOpen, onMyBills, onSample }: { onFil
     <div className="landing">
       <section className="hero">
         <div className="hero-copy">
-          <span className="pill"><Shield /> Every number checked against your bill</span>
-          <h1>Making electricity bills easy to understand</h1>
-          <p className="lede">
-            Upload your K-Electric, IESCO or LESCO bill. Billsight reads every line, confirms it adds up, and
-            explains what you pay for in plain words.
-          </p>
-          <p className="hint-line">Photo, scan or PDF. You can also paste a screenshot with Ctrl + V.</p>
+          <span className="pill"><Shield /> Pakistani electricity bills</span>
+          <h1>Understand your<br />electricity bill<span className="accent">.</span></h1>
+          <p className="lede">See how much you paid for electricity, where taxes and adjustments come in, and whether the charges add up.</p>
           <div className="hero-actions">
             {STATIC_DEMO && samples[0] ? (
               <button className="btn primary lg" onClick={() => onSample(samples[0].slug)}>See a sample bill</button>
@@ -56,8 +68,9 @@ export default function Landing({ onFile, onOpen, onMyBills, onSample }: { onFil
             )}
             <a className="btn ghost lg" href="#samples">Try a sample</a>
           </div>
+          <p className="hint-line">JPG, PNG, WebP or PDF up to 15 MB ? Paste with Ctrl + V</p>
           <input
-            ref={picker}
+            id="bill-picker" ref={picker}
             type="file"
             accept={ACCEPT}
             hidden
@@ -65,30 +78,7 @@ export default function Landing({ onFile, onOpen, onMyBills, onSample }: { onFil
           />
         </div>
 
-        <div className="hero-art" aria-hidden="true">
-          <div className="mock">
-            <div className="mock-head">
-              <span className="mock-badge"><Bolt /></span>
-              <div>
-                <p className="mock-title">Electricity bill</p>
-                <p className="mock-sub">September 2026</p>
-              </div>
-            </div>
-            {MOCK.map(({ icon: Icon, k, v, tone }) => (
-              <div className="mock-row" key={k}>
-                <span className={`chip-icon ${tone}`}><Icon /></span>
-                <span className="mock-key">{k}</span>
-                <span className="mock-val">{v}</span>
-                <span className="tick"><Check /></span>
-              </div>
-            ))}
-            <div className="mock-total"><span>Total payable</span><strong>Rs 7,621</strong></div>
-          </div>
-          <div className="float-card">
-            <span className="float-icon"><Check /></span>
-            <div><strong>9 of 9 checks</strong><p>Adds up to the bill</p></div>
-          </div>
-        </div>
+        {samples[0] && <Preview sample={samples[0]} open={() => onSample(samples[0].slug)} />}
       </section>
 
       {recent.length > 0 && (
@@ -151,7 +141,7 @@ export default function Landing({ onFile, onOpen, onMyBills, onSample }: { onFil
 
       <section className="how" id="how">
         <h2>How it works</h2>
-        <p className="section-lede">Three steps, about 15 seconds.</p>
+        <p className="section-lede">From a full-page photo to a line-by-line breakdown.</p>
         <ol className="steps">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <li key={title}>

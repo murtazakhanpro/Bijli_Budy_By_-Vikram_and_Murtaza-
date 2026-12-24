@@ -1,18 +1,14 @@
 # Billsight
 
-See what your electricity bill really charges, verified line by line.
+Billsight helps households in Pakistan check an electricity bill. Open a K-Electric, IESCO, LESCO or other DISCO bill to see the amount due, compare monthly usage and trace charges, taxes and adjustments back to the printed total.
 
-Upload a photo of a Pakistani electricity bill (K-Electric, IESCO, LESCO and other DISCOs) and get:
+## Explore the app
 
-- every charge and tax line, read from the bill and classified,
-- proof that the reading is correct: the lines are added up and compared with the totals printed on the bill,
-- the 12 WTQ Level-2 questions answered from the bill's own numbers,
-- a usage chart, a free-form "ask anything" box (English, Urdu or Roman Urdu),
-- `level1.csv` and `level2.csv` in the WTQ submission format, for one bill or a whole folder.
-- "What this bill tells you": factual tips such as the late fee you avoid, peak vs off-peak cost, arrears, subsidy and next month's forecast.
-- A due-date calendar reminder (.ics), a printable report, copy buttons, recent bills, light and dark themes.
-- Upload a photo, scan or PDF, or paste a screenshot with Ctrl + V.
-- Optional user accounts: sign up, and every bill you analyse is saved to "My bills" with a payable trend. Guests can still use everything without an account.
+- **Try a sample** opens three preloaded examples from K-Electric and IESCO. The home chart shows the latest six months from the September 2026 K-Electric example. Select **View full breakdown** to inspect its calculations. Samples work without an API key.
+- **Upload a bill** accepts a JPG, PNG, WebP or PDF up to 15 MB. You can also drag a file into the drop zone or paste a screenshot with Ctrl + V. New uploads and free-form chat require a Gemini API key.
+- **Review the report** to see line items, arithmetic checks, usage history and 12 calculated answers. Compare flagged amounts with the original bill before relying on them. You can print the report or download a due-date reminder.
+- **Batch export** generates Level 1 and Level 2 CSVs for multiple bills. **My bills** lets signed-in users revisit saved analyses and compare payable amounts.
+- Use the sun or moon button to switch themes. The browser remembers your preference. Bricolage Grotesque is bundled locally through Fontsource.
 
 ## How accuracy is achieved
 
@@ -22,44 +18,37 @@ Upload a photo of a Pakistani electricity bill (K-Electric, IESCO, LESCO and oth
 | 2. Normalize | Python re-parses every date and month, re-classifies each line from its printed label, fixes subsidy signs and rebuilds the usage history. | `normalize.py` |
 | 3. Verify | Up to 8 arithmetic checks: lines vs printed totals, charges + taxes = current bill, charges + taxes + arrears = payable, units = meter readings, late tiers, history continuity. | `validate.py` |
 | 4. Retry | If a check fails, the bill is read again with the failed checks as feedback. The best attempt is kept. | `extract.py` |
-| 6. Guard | Free-form chat answers are scanned for numbers; any number not found in the bill data triggers a corrected answer. | `service.py` |
-| 5. Answer | The 12 questions are answered with pandas, not by the language model, so every number is computed and every answer states its months and method. | `analysis.py` |
+| 5. Guard | Free-form chat answers are scanned for numbers; any number not found in the bill data triggers a corrected answer. | `service.py` |
+| 6. Answer | The 12 questions are answered with pandas, not by the language model, so every number is computed and every answer states its months and method. | `analysis.py` |
 
 The language model is only used to read the image (step 1) and for the optional free-form question box.
 
-## Setup (Windows PowerShell)
+## Run locally on Windows
+
+Use Python 3.12 (the version in `.python-version`) and Git. FastAPI serves the bundled React frontend, so Node.js is only needed for frontend development.
 
 ```powershell
-cd bill-decoder
-copy .env.example .env          # then put your GEMINI_API_KEY in .env
-
+git clone https://github.com/murtazakhanpro/Bijli_Budy_By_-Vikram_and_Murtaza-.git bijli-buddy
+cd bijli-buddy
+python -m venv backend/.venv
+backend/.venv/Scripts/python.exe -m pip install -r backend/requirements.txt
 cd backend
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-python -m pytest                 # 89 tests, no API key needed
+.\.venv\Scripts\python.exe -m uvicorn app.api:app --host 127.0.0.1 --port 8000
 ```
 
-## Run the web app
+Open [Billsight](http://127.0.0.1:8000). Stop the server with Ctrl + C. To enable live analysis, copy `.env.example` to `.env` beside this README if it does not exist, set `GEMINI_API_KEY` there and restart the server. Keep the key private. [API health](http://127.0.0.1:8000/api/health) reports whether a key is configured.
 
-The built frontend is already in `frontend/dist`, so one command serves everything:
+## Development
 
-```powershell
-cd backend
-.venv\Scripts\activate
-uvicorn app.api:app --port 8000
-```
-
-Open http://localhost:8000.
-
-To work on the frontend with hot reload (needs Node.js), keep the backend running and in a second terminal:
+From the repository root in another PowerShell window, with Node.js and npm installed, run the following commands.
 
 ```powershell
 cd frontend
-npm install
-npm run dev                      # http://localhost:5173, /api is proxied to port 8000
-npm run build                    # rebuilds frontend/dist
+npm ci
+npm run dev
 ```
+
+Open [Vite](http://localhost:5173). It proxies API calls to port 8000. Run `npm run build` in `frontend` to refresh the files served by FastAPI. Run `.\.venv\Scripts\python.exe -m pytest` from `backend` for the backend tests.
 
 ## Batch: generate the submission CSVs
 
@@ -67,7 +56,7 @@ Name each image by its bill ID (`IESCO_0002.jpg`, `KESC_0006.png`, ...) and put 
 
 ```powershell
 cd backend
-python -m app.cli ..\bills --out ..\output --ids ..\level1_template.csv
+.\.venv\Scripts\python.exe -m app.cli ..\bills --out ..\output --ids ..\level1_template.csv
 ```
 
 - `--ids` is optional: a CSV with a `bill_id` column. Rows come out in that order, and missing images get an empty row.
@@ -131,7 +120,7 @@ backend/
     cache.py      on-disk cache
     accounts.py   sign up / sign in, sessions, saved bills per user
     db.py         SQLite database (backend/data/billsight.db)
-  tests/          89 tests; fixtures are hand-transcribed sample bills
+  tests/          fixtures are hand-transcribed sample bills
 frontend/         React + TypeScript (Vite), no UI library
 ```
 
@@ -139,9 +128,9 @@ frontend/         React + TypeScript (Vite), no UI library
 
 `docs/` holds a static build of the frontend with three sample bills, for GitHub Pages
 (Settings → Pages → Deploy from a branch → `main` / `docs`). It has no server, so it cannot read new
-bills; it shows every feature on the samples. Rebuild it with `cd frontend && npm run build:pages`.
+bills; it supports sample reports only, without live chat, accounts or batch processing. Rebuild it with `cd frontend && npm run build:pages`.
 
-## Deploy (Vercel, free, straight from GitHub)
+## Deploy on Vercel
 
 1. Push this repo to GitHub (the built frontend in `frontend/dist` is committed).
 2. On vercel.com, sign in with GitHub, choose **Add New → Project**, import the repo and press **Deploy**. `vercel.json` already has every setting.
@@ -151,6 +140,8 @@ bills; it shows every feature on the samples. Rebuild it with `cd frontend && np
 Every later `git push` to `main` redeploys automatically. Without a database the app still works, but accounts are temporary.
 
 ## Accounts and privacy
+
+The browser can retain up to six recent analyses in local storage. Clear recent bills on shared devices. Live analysis sends the uploaded document to Gemini. Use the bundled samples to explore without sharing a document.
 
 - Accounts live in PostgreSQL when `DATABASE_URL` is set (hosting), otherwise in a local SQLite file, `backend/data/billsight.db` (ignored by git).
 - Passwords are hashed with scrypt and a random salt. Sessions use a random token in an HttpOnly cookie; only its SHA-256 hash is stored.

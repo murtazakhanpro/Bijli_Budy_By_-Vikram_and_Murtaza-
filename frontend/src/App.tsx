@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getHealth } from "./api";
 import { AuthProvider, useAuth } from "./auth";
 import SingleBill from "./components/SingleBill";
@@ -12,7 +12,6 @@ import { applyTheme, initialTheme, type Theme } from "./theme";
 import { toast } from "./toast";
 import { REPO_URL, STATIC_DEMO } from "./env";
 
-const Background3D = lazy(() => import("./components/Background3D"));
 
 type Mode = "single" | "batch" | "mine";
 
@@ -58,20 +57,19 @@ function Shell() {
   useEffect(() => {
     if (STATIC_DEMO) return;
     getHealth()
-      .then((h) => !h.api_key_set && setProblem("Add GEMINI_API_KEY to the .env file in the project folder, then restart the server."))
+      .then((h) => !h.api_key_set && setProblem("samples"))
       .catch((e: Error) => setProblem(e.message));
   }, []);
 
   const go = (m: Mode) => { setMode(m); window.scrollTo({ top: 0 }); };
   const goHome = () => { setMode("single"); setResetKey((k) => k + 1); window.scrollTo({ top: 0 }); };
   const howItWorks = () => {
-    if (mode !== "single") goHome();
+    if (!document.getElementById("how")) goHome();
     setTimeout(() => document.getElementById("how")?.scrollIntoView({ behavior: "smooth" }), 50);
   };
 
   return (
     <>
-      <Suspense fallback={null}><Background3D theme={theme} /></Suspense>
       <div className="bg-wash" aria-hidden="true" />
       <header className="topbar">
         <div className="topbar-inner">
@@ -103,7 +101,7 @@ function Shell() {
               {theme === "dark" ? <Sun /> : <Moon />}
             </button>
             {!STATIC_DEMO && <UserMenu onMyBills={() => go("mine")} />}
-            <button className="btn primary header-cta" onClick={goHome}>
+            <button className="btn primary header-cta" aria-label="Upload bill" onClick={() => { goHome(); requestAnimationFrame(() => document.getElementById("bill-picker")?.click()); }}>
               <Upload /> <span className="cta-text">Upload bill</span>
             </button>
           </div>
@@ -111,7 +109,7 @@ function Shell() {
       </header>
 
       <div className="app">
-        {problem && <p className="banner error">{problem}</p>}
+        {problem === "samples" ? <p className="setup-note">Sample mode ? Add GEMINI_API_KEY to .env and restart to analyze uploads and use chat.</p> : problem && <p className="banner error">{problem}</p>}
         {STATIC_DEMO && (
           <p className="banner demo">
             Online demo: open a sample bill to explore every feature. To read your own bill, run Billsight on your
