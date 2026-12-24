@@ -73,25 +73,23 @@ function Shell() {
       <div className="bg-wash" aria-hidden="true" />
       <header className="topbar">
         <div className="topbar-inner">
-          <button className="brand" onClick={goHome} aria-label="Billsight home">
+          <button className="brand" onClick={goHome} aria-label="Bijli Buddy home">
             <span className="brand-mark"><Bolt /></span>
             <span className="brand-text">
-              <span className="brand-name">Billsight</span>
-              <span className="brand-tag">Electricity bill analysis</span>
+              <span className="brand-name">Bijli Buddy</span>
+              <span className="brand-tag">Your friendly bill checker</span>
             </span>
           </button>
 
           <nav className="nav" aria-label="Main">
-            <button aria-current={mode === "single"} onClick={goHome}><Gauge /> Dashboard</button>
+            <button aria-current={mode === "single"} onClick={goHome}><Gauge /> Home</button>
             {user
               ? <button aria-current={mode === "mine"} onClick={() => go("mine")}><Folder /> My bills</button>
               : <button onClick={howItWorks}><Info /> How it works</button>}
-            {STATIC_DEMO
-              ? <a className="nav-link" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>
-              : <button aria-current={mode === "batch"} onClick={() => go("batch")}><FileDoc /> Batch export</button>}
+            {STATIC_DEMO && <a className="nav-link" href={REPO_URL} target="_blank" rel="noreferrer">GitHub</a>}
           </nav>
 
-          <div className="header-actions"><span className="workspace-label">Electricity dashboard</span>
+          <div className="header-actions"><span className="workspace-label">Assalam-o-Alaikum! Let's make sense of your bill ⚡</span>
             <button
               className="theme-toggle"
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -102,7 +100,7 @@ function Shell() {
             </button>
             {!STATIC_DEMO && <UserMenu onMyBills={() => go("mine")} />}
             {!STATIC_DEMO && problem !== "samples" && <button className="btn primary header-cta" aria-label="Upload bill" onClick={() => { goHome(); requestAnimationFrame(() => document.getElementById("bill-picker")?.click()); }}>
-              <Upload /> <span className="cta-text">Upload bill</span>
+              <Upload /> <span className="cta-text">Check my bill</span>
             </button>}
           </div>
         </div>
@@ -112,7 +110,7 @@ function Shell() {
         {problem !== "samples" && problem && <p className="banner error">{problem}</p>}
         {STATIC_DEMO && (
           <p className="banner demo">
-            Online demo: open a sample bill to explore every feature. To read your own bill, run Billsight on your
+            Online demo: open a sample bill to explore every feature. To read your own bill, run Bijli Buddy on your
             computer (<a href={REPO_URL} target="_blank" rel="noreferrer">setup on GitHub</a>).
           </p>
         )}
@@ -129,8 +127,11 @@ function Shell() {
       <Toaster />
       <footer className="footer">
         <div className="footer-inner">
-          <span className="brand-mini"><span className="brand-mark sm"><Bolt /></span> Billsight</span>
-          <span>Supports K-Electric, IESCO, LESCO and other DISCO bills. Personal details on the bill are never stored.</span>
+          <span className="brand-mini"><span className="brand-mark sm"><Bolt /></span> Bijli Buddy</span>
+          <span>Works with K-Electric, IESCO, LESCO and other electricity bills. Your name, address and CNIC are never stored.</span>
+          <span className="footer-credit">Built with <span className="heart">♥</span> by <b>Vikram</b> &amp; <b>Murtaza</b>
+            {!STATIC_DEMO && <> · <button className="link subtle" onClick={() => go("batch")}><FileDoc /> Advanced: batch export</button></>}
+          </span>
         </div>
       </footer>
     </>

@@ -7,12 +7,13 @@ import { dayLabel, monthLabel, rs } from "../format";
 import { clearRecent, loadRecent } from "../storage";
 import { useAuth } from "../auth";
 import Dropzone from "./Dropzone";
+import Hero from "./Hero";
 import { Sparkle, Clock, Shield, Upload } from "./Icons";
 
 const STEPS = [
-  { icon: Upload, title: "Upload", text: "Take a clear photo of the full bill, or use a scan." },
-  { icon: Shield, title: "Verify", text: "Every line is read and matched against the totals printed on the bill." },
-  { icon: Sparkle, title: "Understand", text: "See where your money goes and get 12 common questions answered." },
+  { icon: Upload, title: "Snap your bill", text: "Take a clear photo of the whole bill, or upload a screenshot or PDF." },
+  { icon: Shield, title: "We double-check it", text: "Every charge and tax is read and matched against the totals printed on your bill." },
+  { icon: Sparkle, title: "Understand it", text: "See where your money goes, how this month compares and what to expect next month." },
 ];
 
 const PROVIDER_NAME: Record<string, string> = { KE: "K-Electric" };
@@ -40,17 +41,18 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
 
   return (
     <div className="landing">
-      <div className="dash-heading">
-        <div><h1>Dashboard</h1><p className="muted">Explore a sample electricity bill and check where your money goes.</p></div>
-        {!demo && <button className="btn primary" onClick={() => document.getElementById("bill-picker")?.click()}><Upload /> Upload bill</button>}
-        {demo && !STATIC_DEMO && <button className="btn ghost" onClick={() => document.getElementById("how")?.scrollIntoView()}>Upload setup</button>}
+      <Hero canUpload={!demo} onUpload={() => document.getElementById("bill-picker")?.click()}
+        onSample={() => sample ? onSample(sample.slug) : document.getElementById("sample-board")?.scrollIntoView()} />
+      {!demo && <Dropzone inputId="bill-picker" onFiles={([file]) => onFile(file)} title="Drop your bill here" hint="A clear photo, screenshot or PDF of the full bill works best. You can also paste a screenshot with Ctrl + V." />}
+      <div className="dash-heading" id="sample-board">
+        <div><h2>See how it works with a sample bill</h2><p className="muted">Pick a bill on the right. Tap any box to open the full, easy-to-read report.</p></div>
+        {demo && !STATIC_DEMO && <button className="btn ghost" onClick={() => document.getElementById("how")?.scrollIntoView()}>How to check my own bill</button>}
       </div>
       {failed ? <p role="alert">Could not load sample data. Refresh the page or choose another bill.</p> :
         data && sample && <Dashboard cost={cost} setCost={setCost} data={data} samples={samples} selected={selected}
           select={i => { if (i !== selected) { setData(undefined); select(i); } }}
           open={() => onSample(sample.slug)} />}
-      {failed && samples.map((item, i) => <button key={item.slug} className="btn ghost" onClick={() => i === selected ? setRetry(n => n + 1) : select(i)}>{item.provider} {item.bill_month}</button>)}
-      {!demo && <Dropzone inputId="bill-picker" onFiles={([file]) => onFile(file)} title="Drop your bill here" hint="JPG, PNG, WebP or PDF up to 15 MB. Paste a screenshot with Ctrl + V." />}
+      {failed && samples.map((item, i) => <button key={item.slug} className="btn ghost" onClick={() => select(i)}>{item.provider} {item.bill_month}</button>)}
       {recent.length > 0 && (
         <section className="recent" aria-label="Recent bills">
           <div className="panel-head row">
@@ -76,9 +78,9 @@ export default function Landing({ demo, onFile, onOpen, onMyBills, onSample }: {
       )}
 
       <section className="how" id="how">
-        <h2>How it works</h2>
+        <h2>How Bijli Buddy works</h2>
         {demo && !STATIC_DEMO && <p className="setup-help">To enable uploads and chat, set GEMINI_API_KEY in the project .env file, restart the server and refresh this page.</p>}
-        <p className="section-lede">From a full-page photo to a line-by-line breakdown.</p>
+        <p className="section-lede">Three simple steps. No accounting knowledge needed.</p>
         <ol className="steps">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
             <li key={title}>

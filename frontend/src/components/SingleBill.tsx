@@ -10,7 +10,7 @@ import { STATIC_DEMO } from "../env";
 import Dropzone, { pickValid } from "./Dropzone";
 import Landing from "./Landing";
 import BillView from "./BillView";
-import { FileDoc, Refresh } from "./Icons";
+import { Bolt, FileDoc, Refresh } from "./Icons";
 
 interface Source { name: string; file: File | null; preview: string | null; pdf: boolean }
 
@@ -62,7 +62,7 @@ export default function SingleBill({ onMyBills, demo }: { demo: boolean; onMyBil
   }, [busy, run, demo]);
 
   const openSaved = (data: Analysis) => {
-    setSource({ name: `${data.bill_id} (saved)`, file: null, preview: null, pdf: false });
+    setSource({ name: `Saved bill · ${data.bill_id}`, file: null, preview: null, pdf: false });
     setError(null);
     setResult(data);
     window.scrollTo({ top: 0 });
@@ -71,7 +71,7 @@ export default function SingleBill({ onMyBills, demo }: { demo: boolean; onMyBil
   const openSample = async (slug: string) => {
     try {
       const data = await loadSample(slug);
-      setSource({ name: `Sample: ${data.bill_id}`, file: null, preview: null, pdf: false });
+      setSource({ name: `Sample bill · ${data.bill.provider === "KE" ? "K-Electric" : data.bill.provider ?? "Electricity"}`, file: null, preview: null, pdf: false });
       setError(null);
       setResult(data);
       window.scrollTo({ top: 0 });
@@ -99,15 +99,16 @@ export default function SingleBill({ onMyBills, demo }: { demo: boolean; onMyBil
           <div className="scan">
             {source.preview ? <img src={source.preview} alt="Uploaded bill" /> : <div className="scan-doc"><FileDoc /><span>PDF bill</span></div>}
             <span className="scanline" aria-hidden="true" />
+            <span className="charge-bolt" aria-hidden="true"><Bolt /></span>
           </div>
           <div>
-            <p className="reading-title">Reading your bill</p>
+            <p className="reading-title">Bijli Buddy is reading your bill…</p>
             <ol className="reading-steps">
-              <li>Copying every charge, tax and reading</li>
-              <li>Checking that the totals add up</li>
-              <li>Working out your answers and tips</li>
+              <li>Reading every charge, tax and meter reading</li>
+              <li>Checking that everything adds up</li>
+              <li>Preparing simple answers and money-saving tips</li>
             </ol>
-            <p className="muted small">Usually 5 to 20 seconds. If a total doesn't match, the bill is read again automatically.</p>
+            <p className="muted small">This usually takes 5 to 20 seconds. If something doesn't add up, we read the bill again automatically.</p>
           </div>
         </div>
       )}
