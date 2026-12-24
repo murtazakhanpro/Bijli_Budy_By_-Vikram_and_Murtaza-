@@ -28,8 +28,8 @@ export default function JsonPanel({ data }: { data: Analysis }) {
   return (
     <section className="card pad json">
       <div className="panel-head">
-        <h3>Extracted data</h3>
-        <p className="muted">WTQ Level 1 format</p>
+        <h3>Raw data (for developers)</h3>
+        <p className="muted">The exact numbers we read from the bill, in WTQ Level 1 format. You can safely ignore this.</p>
       </div>
       <div className="json-actions top">
         <button className="btn" onClick={copy}>{copied ? "Copied" : "Copy JSON"}</button>

@@ -88,7 +88,7 @@ export default function AuthModal() {
             {busy ? "Please wait…" : isSignup ? "Create account" : "Sign in"}
           </button>
         </form>
-        <p className="muted small center">You can also use Billsight without an account. Bills are then kept only in this browser.</p>
+        <p className="muted small center">You can also use Bijli Buddy without an account. Bills are then kept only in this browser.</p>
       </div>
     </div>
   );
