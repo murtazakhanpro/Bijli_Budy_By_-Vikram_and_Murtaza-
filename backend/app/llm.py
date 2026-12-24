@@ -9,6 +9,7 @@ import time
 from functools import lru_cache
 from typing import Any
 
+import httpx
 from PIL import Image, ImageFilter, ImageOps
 
 from .config import settings
@@ -98,7 +99,7 @@ def _call(contents: list[Any], config: Any, retries: int = 4):
             if code in (400, 401, 403) and "key" in str(exc).lower():
                 raise LLMError("The Gemini API key was rejected. Check GEMINI_API_KEY in .env.") from exc
             raise LLMError(f"Gemini error {code}: {exc}") from exc
-        except (ConnectionError, TimeoutError, OSError) as exc:
+        except (httpx.TransportError, ConnectionError, TimeoutError, OSError) as exc:
             if attempt < retries - 1:
                 time.sleep(delay)
                 delay *= 2

@@ -8,3 +8,8 @@ output/
 frontend/node_modules/
 .DS_Store
 backend/data/
+
+# build caches / local worktrees
+frontend/.vite/
+integration-worktree/
+*-wt/
