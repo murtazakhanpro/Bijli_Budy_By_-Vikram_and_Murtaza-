@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src=".github/assets/banner.svg" alt="Billsight — Bijli Buddy, built by Vikram and Murtaza" width="100%" />
+<img src=".github/assets/banner.svg" alt="Bijli Buddy, built by Vikram and Murtaza" width="100%" />
 
 <br />
 
 ### Your electricity bill, explained, checked and reconciled down to the last rupee.
 
-**Billsight** reads Pakistani electricity bills (K-Electric, IESCO, LESCO and other DISCOs), checks every number against the printed total and answers the 12 questions households actually ask about their bill.
+**Bijli Buddy** reads Pakistani electricity bills (K-Electric, IESCO, LESCO and other DISCOs), checks every number against the printed total and answers the 12 questions households actually ask about their bill.
 
 <p>
   <img src="https://img.shields.io/badge/Built_by-Vikram_%26_Murtaza-facc15?style=for-the-badge&logo=lightning&logoColor=black&labelColor=0b1020" alt="Built by Vikram and Murtaza" />
@@ -34,11 +34,11 @@
 
 ---
 
-## 💡 Why Billsight?
+## 💡 Why Bijli Buddy?
 
 Electricity bills in Pakistan are dense: fuel price adjustments, quarterly adjustments, subsidies, several taxes, arrears and late-payment tiers all land on one sheet. Most people only look at the amount due.
 
-Billsight turns a photo or PDF of a bill into a clear, verified report:
+Bijli Buddy turns a photo or PDF of a bill into a clear, verified report:
 
 > 📸 **Snap or drop a bill** → 🤖 **AI reads it** → 🧮 **Python checks the arithmetic** → 📊 **You get answers you can trust**
 
@@ -411,7 +411,7 @@ Every later `git push` to `main` redeploys on Vercel automatically. Without a da
 </tr>
 </table>
 
-<sub>If Billsight helped you understand your bill, give the repo a ⭐</sub>
+<sub>If Bijli Buddy helped you understand your bill, give the repo a ⭐</sub>
 
 </div>
 
