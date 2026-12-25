@@ -16,3 +16,7 @@ integration-worktree/
 
 .vercel
 .env*
+
+# Local planning notes
+/SPECS.md
+/todo.md
