@@ -394,7 +394,7 @@ Every later `git push` to `main` redeploys on Vercel automatically. Without a da
 <tr>
 <td align="center" width="260">
 <br />
-<img src=".github/assets/avatar-vikram.svg" width="80" alt="Vikram" />
+<img src="https://github.com/vikramdotcom.png?size=120" width="80" alt="Vikram" />
 <h3>Vikram</h3>
 <sub>Co-creator · Builder</sub>
 <a href="https://github.com/vikramdotcom">@murtazakhanpro</a>
