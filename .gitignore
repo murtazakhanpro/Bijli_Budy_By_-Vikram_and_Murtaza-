@@ -13,3 +13,6 @@ backend/data/
 frontend/.vite/
 integration-worktree/
 *-wt/
+
+.vercel
+.env*

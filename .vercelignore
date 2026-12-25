@@ -7,3 +7,5 @@ backend/tests
 frontend/node_modules
 bills
 output
+.env.local
+.vercel
